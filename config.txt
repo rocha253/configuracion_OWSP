@@ -1,0 +1,22 @@
+# Guia de comandos utilizados para la configuracion de OWSP
+1) sudo apt update -y && sudo apt upgrade -y
+2) sudo apt install apache2 mysql-server php libapache2-mod-php php-mysqli git unzip -y
+3) cd /var/www/html/
+4) sudo git clone https://github.com/webpwnized/mutillidae.git
+5) sudo chown -R www-data:www-data /var/www/html/mutillidae
+6) sudo chmod -R 755 /var/www/html/mutillidae
+7) nano ~/setup-mutillidae-db.sh -> 'copia el contenido de script.txt' 
+8) chmod +x ~/setup-mutillidae-db.sh 
+9) cd ~
+10) ./setup-mutillidae-db.sh 
+11) sudo nano /var/www/html/mutillidae/src/includes/database-config.inc -> 'mira el archivo topo.txt y modifica'
+12) sudo systemctl restart apache2
+13) sudo systemctl restart apache2
+14) entra a tu navegador de preferencia y ingresa a la URL: "http://IP_SERVIDOR/mutillidae/src/" solo da click en el ultimo boton... XD
+
+
+Nota.- Recuerda realizar las previas configuraciones de tu maquina clonada, comandos:
+- sudo truncate -s 0 /etc/machine-id (le asigna otra IP a la maquina clonada)
+- sudo hostnamectl set-hostname nombre_de_la_maquina (asigna un nombre a la maquina ejemplo: "ubuntu-OWSP-vm1") 
+
+Nota.- La presente configuracion es mas recomendable que se realize en git bash, powershell (conexion ssh)

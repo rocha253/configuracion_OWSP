@@ -1,0 +1,46 @@
+#!/bin/bash
+# Script para configurar la base de datos de OWASP Mutillidae II en Ubuntu Server
+
+DB_NAME="mutillidae"
+DB_USER="mutillidae_user"
+DB_PASS="mutillidae"
+
+echo "=============================================="
+echo " Configurando base de datos para Mutillidae II"
+echo "=============================================="
+
+# Asegurar que MySQL esté corriendo
+echo "[*] Verificando servicio MySQL..."
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+# Crear base de datos y usuario
+echo "[*] Creando base de datos y usuario..."
+sudo mysql <<MYSQL_SCRIPT
+CREATE DATABASE IF NOT EXISTS $DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED WITH mysql_native_password BY '$DB_PASS';
+CREATE USER IF NOT EXISTS '$DB_USER'@'127.0.0.1' IDENTIFIED WITH mysql_native_password BY '$DB_PASS';
+
+ALTER USER '$DB_USER'@'localhost' IDENTIFIED WITH mysql_native_password BY '$DB_PASS';
+ALTER USER '$DB_USER'@'127.0.0.1' IDENTIFIED WITH mysql_native_password BY '$DB_PASS';
+
+GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'localhost';
+GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'127.0.0.1';
+
+FLUSH PRIVILEGES;
+MYSQL_SCRIPT
+
+# Reiniciar Apache
+echo "[*] Reiniciando Apache..."
+sudo systemctl restart apache2
+
+echo "=============================================="
+echo " Base de datos '$DB_NAME' lista."
+echo " Usuario: $DB_USER"
+echo " Contraseña: $DB_PASS"
+echo "=============================================="
+echo "Ahora edita el archivo:"
+echo "   /var/www/html/mutillidae/src/includes/database-config.inc"
+echo "y coloca estas credenciales."
+echo "=============================================="
